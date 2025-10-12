@@ -1,0 +1,36 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} - {{ blog_title }}{% endblock %}
+
+{% block header_title %}{{ blog_title }}{% endblock %}
+
+{% block content %}
+    <article class="post">
+        <div class="date">
+            {% if post.published_date %}
+                Published: {{ post.published_date|date:"F d, Y \a\t h:i A" }}
+            {% else %}
+                <em>Draft - Not published yet</em>
+            {% endif %}
+            | ⏱️ {{ reading_time }} min read
+        </div>
+        
+        <h2>{{ post.title }}</h2>
+        
+        <div class="post-meta">
+            <p><strong>By:</strong> {{ post.author.username }}</p>
+        </div>
+        
+        <div class="post-content">
+            {{ post.text|linebreaksbr }}
+        </div>
+        
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
+        
+        <div style="text-align: center;">
+            <a href="{% url 'post_list' %}" style="color: #667eea; text-decoration: none; font-weight: bold;">
+                ← Back to all posts
+            </a>
+        </div>
+    </article>
+{% endblock %}

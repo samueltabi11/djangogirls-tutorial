@@ -1,51 +1,28 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Django Girls Blog</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        .header {
-            background-color: #ff9400;
-            color: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 5px;
-        }
-        .header h1 {
-            margin: 0;
-        }
-        .post {
-            background-color: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .date {
-            color: #888;
-            font-size: 0.9em;
-        }
-        h2 {
-            color: #333;
-            margin-top: 0;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Samuel's Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
 </head>
 <body>
-    <div class="header">
-        <h1>Samuel's Django Blog</h1>
-    </div>
-    
-    <div class="content">
-        {% block content %}
-        {% endblock %}
+    <div class="page-container">
+        <header class="page-header">
+            <h1><a href="/">{% block header_title %}My Django Blog{% endblock %}</a></h1>
+            {% block header_content %}
+            {% endblock %}
+        </header>
+
+        <div class="content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <footer class="footer">
+            <p>&copy; {% now "Y" %} Samuel's Blog. Built with Django ❤️</p>
+        </footer>
     </div>
 </body>
 </html>
